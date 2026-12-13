@@ -7,6 +7,9 @@ import NotFound from './pages/NotFound.jsx';
 import Register from './pages/Register.jsx';
 import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import Account from './pages/Account.jsx';
+import Privacy from './pages/Privacy.jsx';
+import Terms from './pages/Terms.jsx';
 
 export default function App() {
   return (
@@ -19,6 +22,9 @@ export default function App() {
           <Route path="/registro" element={<Register />} />
           <Route path="/ingresar" element={<Login />} />
           <Route path="/panel" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/cuenta" element={<ProtectedRoute><Account /></ProtectedRoute>} />
+          <Route path="/privacidad" element={<Privacy />} />
+          <Route path="/terminos" element={<Terms />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

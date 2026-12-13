@@ -26,6 +26,7 @@ export default function Dashboard() {
             <p className="muted">Las herramientas de moderación estarán disponibles en una próxima versión.</p>
           </section>
         )}
+        <p className="muted">Puedes descargar o eliminar tus datos personales en <Link to="/cuenta">Mi cuenta</Link>.</p>
       </div>
     </div>
   );

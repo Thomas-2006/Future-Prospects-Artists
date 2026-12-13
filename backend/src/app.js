@@ -20,6 +20,7 @@ if (!config.isTest) app.use(morgan(config.isProd ? 'combined' : 'dev'));
 
 app.use('/api/health', require('./routes/health.routes'));
 app.use('/api/auth', require('./routes/auth.routes'));
+app.use('/api/users', require('./routes/users.routes'));
 
 app.use('/api', notFound);
 app.use(errorHandler);
