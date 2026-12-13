@@ -13,3 +13,16 @@ export const usersApi = {
   deleteAccount: (password) => api('/users/me', { method: 'DELETE', body: { password } }),
 };
 
+export const artistsApi = {
+  getOwn: () => api('/artists/me'),
+  updateOwn: (data) => api('/artists/me', { method: 'PUT', body: data }),
+  uploadAvatar: (file) => upload('/artists/me/avatar', file),
+  uploadBanner: (file) => upload('/artists/me/banner', file),
+  getPublic: (id) => api(`/artists/${encodeURIComponent(id)}`),
+};
+
+function upload(path, file) {
+  const formData = new FormData();
+  formData.append('image', file);
+  return api(path, { method: 'POST', formData });
+}
