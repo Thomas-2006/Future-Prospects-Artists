@@ -39,3 +39,24 @@ export async function api(path, { method = 'GET', body, formData } = {}) {
   return data;
 }
 
+// Descarga un archivo devuelto por la API (p. ej. la exportación de datos personales)
+export async function download(path, filename) {
+  let res;
+  try {
+    res = await fetch(`/api${path}`, { credentials: 'include' });
+  } catch {
+    throw new ApiError(0, 'No se pudo conectar con el servidor.');
+  }
+  if (!res.ok) {
+    const data = await parse(res);
+    throw new ApiError(res.status, (data && data.message) || 'No se pudo descargar el archivo.');
+  }
+  const url = URL.createObjectURL(await res.blob());
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}

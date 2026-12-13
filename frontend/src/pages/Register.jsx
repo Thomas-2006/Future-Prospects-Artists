@@ -94,9 +94,9 @@ export default function Register() {
                 aria-invalid={errors.acceptTerms ? 'true' : undefined} aria-describedby={errors.acceptTerms ? 'acceptTerms-error' : undefined} />
               <label htmlFor="acceptTerms" style={{ fontWeight: 400 }}>
                 Acepto los{' '}
-                términos y condiciones
+                <Link to="/terminos" target="_blank" rel="noopener">términos y condiciones</Link>
                 {' '}y la{' '}
-                política de privacidad
+                <Link to="/privacidad" target="_blank" rel="noopener">política de privacidad</Link>
                 , y autorizo el tratamiento de mis datos personales según la Ley Orgánica de Protección de Datos Personales.
               </label>
             </div>
