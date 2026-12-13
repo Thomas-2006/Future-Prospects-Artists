@@ -2,6 +2,7 @@ const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
 const morgan = require('morgan');
+const cookieParser = require('cookie-parser');
 const config = require('./config/env');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
@@ -13,6 +14,7 @@ app.disable('x-powered-by');
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'same-site' } }));
 app.use(cors({ origin: config.clientOrigin, credentials: true }));
 app.use(express.json({ limit: '100kb' }));
+app.use(cookieParser());
 if (!config.isTest) app.use(morgan(config.isProd ? 'combined' : 'dev'));
 
 

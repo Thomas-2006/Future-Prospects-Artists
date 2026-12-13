@@ -1,8 +1,17 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  async function handleLogout() {
+    await logout();
+    setOpen(false);
+    navigate('/');
+  }
   const close = () => setOpen(false);
 
   return (
@@ -13,7 +22,17 @@ export default function Navbar() {
           {open ? 'Cerrar' : 'Menú'}
         </button>
         <nav id="main-nav" className={`nav${open ? ' is-open' : ''}`} aria-label="Principal">
-          <NavLink to="/registro" className="btn btn--primary" onClick={close}>Crear cuenta</NavLink>
+          {user ? (
+            <>
+              <NavLink to="/panel" end onClick={close}>Mi panel</NavLink>
+              <button type="button" className="link-button" onClick={handleLogout}>Salir</button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/ingresar" onClick={close}>Ingresar</NavLink>
+              <NavLink to="/registro" className="btn btn--primary" onClick={close}>Crear cuenta</NavLink>
+            </>
+          )}
         </nav>
       </div>
     </header>

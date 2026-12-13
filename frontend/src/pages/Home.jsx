@@ -15,6 +15,7 @@ export default function Home() {
           </p>
           <div className="hero__actions">
             <Link className="btn btn--primary" to="/registro">Crear mi perfil de artista</Link>
+            <Link className="btn btn--secondary" to="/ingresar">Ya tengo cuenta</Link>
           </div>
         </div>
         <div className="wall" role="img" aria-label="Ejemplo de una obra con su cartela">

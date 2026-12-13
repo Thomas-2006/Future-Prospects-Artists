@@ -20,3 +20,10 @@ export function validateRegister(v) {
   if (!v.acceptTerms) e.acceptTerms = 'Debes aceptar los términos y la política de privacidad';
   return e;
 }
+
+export function validateLogin(v) {
+  const e = {};
+  if (!EMAIL.test(v.email.trim())) e.email = 'Ingresa un correo válido';
+  if (!v.password) e.password = 'Ingresa tu contraseña';
+  return e;
+}
