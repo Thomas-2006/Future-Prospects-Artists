@@ -25,6 +25,7 @@ export default function Navbar() {
           {user ? (
             <>
               <NavLink to="/panel" end onClick={close}>Mi panel</NavLink>
+              {user.role === 'artist' && <NavLink to="/panel/perfil" onClick={close}>Mi perfil</NavLink>}
               <NavLink to="/cuenta" onClick={close}>Mi cuenta</NavLink>
               <button type="button" className="link-button" onClick={handleLogout}>Salir</button>
             </>

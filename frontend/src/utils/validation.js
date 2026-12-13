@@ -27,3 +27,46 @@ export function validateLogin(v) {
   if (!v.password) e.password = 'Ingresa tu contraseña';
   return e;
 }
+
+// La URL debe usar https y pertenecer al dominio indicado
+export function isUrlOf(value, domain) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:') return false;
+    if (!domain) return true;
+    return url.hostname === domain || url.hostname.endsWith('.' + domain);
+  } catch {
+    return false;
+  }
+}
+
+const LINKS = [
+  ['instagram', 'Instagram', 'instagram.com'],
+  ['behance', 'Behance', 'behance.net'],
+  ['tiktok', 'TikTok', 'tiktok.com'],
+  ['website', 'sitio web', null],
+];
+
+export function parseSpecialties(text) {
+  const seen = new Set();
+  return text.split(',').map((s) => s.trim()).filter((s) => {
+    const k = s.toLowerCase();
+    if (!s || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
+export function validateProfile(v, bioMax = 500) {
+  const e = {};
+  if (v.displayName.trim().length < 2) e.displayName = 'Ingresa tu nombre artístico';
+  if (v.bio.length > bioMax) e.bio = `La biografía admite máximo ${bioMax} caracteres`;
+  if (parseSpecialties(v.specialtiesText).length > 8) e.specialtiesText = 'Indica máximo 8 técnicas';
+  for (const [key, label, domain] of LINKS) {
+    const value = (v.socialLinks[key] || '').trim();
+    if (value && !isUrlOf(value, domain)) {
+      e[`socialLinks.${key}`] = domain ? `Ingresa una URL de ${label} que empiece con https://${domain}/` : 'Ingresa una URL válida que empiece con https://';
+    }
+  }
+  return e;
+}

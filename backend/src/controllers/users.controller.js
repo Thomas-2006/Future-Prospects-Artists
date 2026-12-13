@@ -3,6 +3,7 @@ const { z } = require('zod');
 const { User, ArtistProfile } = require('../models');
 const HttpError = require('../utils/httpError');
 const { clearAuthCookie } = require('../services/token');
+const storage = require('../services/storage');
 
 // GET /api/users/me/export — el titular descarga sus datos personales (derecho de acceso, LOPDP)
 async function exportData(req, res) {
@@ -34,6 +35,8 @@ async function deleteAccount(req, res) {
   }
   const profile = await ArtistProfile.findOne({ userId: user._id });
   if (profile) {
+    await storage.deleteByUrl(profile.avatarUrl);
+    await storage.deleteByUrl(profile.bannerUrl);
     await ArtistProfile.deleteOne({ _id: profile._id });
   }
   await User.deleteOne({ _id: user._id });

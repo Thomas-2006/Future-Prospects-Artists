@@ -10,6 +10,8 @@ import Dashboard from './pages/Dashboard.jsx';
 import Account from './pages/Account.jsx';
 import Privacy from './pages/Privacy.jsx';
 import Terms from './pages/Terms.jsx';
+import ArtistProfile from './pages/ArtistProfile.jsx';
+import ProfileEdit from './pages/ProfileEdit.jsx';
 
 export default function App() {
   return (
@@ -25,6 +27,8 @@ export default function App() {
           <Route path="/cuenta" element={<ProtectedRoute><Account /></ProtectedRoute>} />
           <Route path="/privacidad" element={<Privacy />} />
           <Route path="/terminos" element={<Terms />} />
+          <Route path="/panel/perfil" element={<ProtectedRoute roles={['artist']}><ProfileEdit /></ProtectedRoute>} />
+          <Route path="/artistas/:id" element={<ArtistProfile />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
