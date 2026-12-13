@@ -3,6 +3,7 @@ import Footer from './components/Footer.jsx';
 import Navbar from './components/Navbar.jsx';
 import Home from './pages/Home.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Register from './pages/Register.jsx';
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
       <main id="contenido" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/registro" element={<Register />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
