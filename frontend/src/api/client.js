@@ -7,6 +7,10 @@ export class ApiError extends Error {
   }
 }
 
+let unauthorizedHandler = null;
+// Permite cerrar la sesión en la interfaz cuando el servidor responde 401 (sesión expirada)
+export const setUnauthorizedHandler = (fn) => { unauthorizedHandler = fn; };
+const PUBLIC_AUTH_PATHS = ['/auth/login', '/auth/register', '/auth/me'];
 
 async function parse(res) {
   const isJson = (res.headers.get('content-type') || '').includes('application/json');
@@ -29,6 +33,7 @@ export async function api(path, { method = 'GET', body, formData } = {}) {
   }
   const data = await parse(res);
   if (!res.ok) {
+    if (res.status === 401 && unauthorizedHandler && !PUBLIC_AUTH_PATHS.includes(path)) unauthorizedHandler();
     throw new ApiError(res.status, (data && data.message) || 'Ocurrió un error. Inténtalo de nuevo.', data && data.errors);
   }
   return data;

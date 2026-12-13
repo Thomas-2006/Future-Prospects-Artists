@@ -107,6 +107,7 @@ export default function Register() {
             {submitting ? 'Creando cuenta…' : 'Crear cuenta'}
           </button>
         </form>
+        <p className="auth__alt">¿Ya tienes cuenta? <Link to="/ingresar">Inicia sesión</Link></p>
       </div>
     </div>
   );

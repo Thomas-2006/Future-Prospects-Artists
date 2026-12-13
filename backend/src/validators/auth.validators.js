@@ -21,8 +21,13 @@ const registerSchema = z.object({
   acceptTerms: z.literal(true, { errorMap: () => ({ message: 'Debes aceptar los términos y la política de privacidad' }) }),
 });
 
+const loginSchema = z.object({
+  email: emailRule,
+  password: str('Ingresa tu contraseña').min(1, 'Ingresa tu contraseña').max(72, 'Contraseña no válida'),
+});
 
 module.exports = {
   passwordRule, emailRule, str,
   registerSchema,
+  loginSchema,
 };
