@@ -1,0 +1,19 @@
+{
+  "name": "future-prospects-artists",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma web (MERN) para la exhibición, gestión de encargos y comercialización de arte visual de artistas emergentes.",
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:api": "npm run dev -w backend",
+    "dev:web": "npm run dev -w frontend",
+    "test": "npm test -w backend && npm test -w frontend",
+    "build": "npm run build -w frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
