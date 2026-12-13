@@ -1,0 +1,19 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (nunca subir secretos)
+.env
+.env.*
+!.env.example
+
+# Archivos subidos en desarrollo y compilados
+backend/uploads/
+frontend/dist/
+coverage/
+
+# Sistema operativo y editores
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log

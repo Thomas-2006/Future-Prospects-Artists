@@ -1,0 +1,24 @@
+const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
+const morgan = require('morgan');
+const config = require('./config/env');
+const { notFound, errorHandler } = require('./middleware/errorHandler');
+
+const app = express();
+
+if (config.isProd) app.set('trust proxy', 1); // detrás de un proxy (Render, AWS) para obtener la IP real
+app.disable('x-powered-by');
+
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'same-site' } }));
+app.use(cors({ origin: config.clientOrigin, credentials: true }));
+app.use(express.json({ limit: '100kb' }));
+if (!config.isTest) app.use(morgan(config.isProd ? 'combined' : 'dev'));
+
+
+app.use('/api/health', require('./routes/health.routes'));
+
+app.use('/api', notFound);
+app.use(errorHandler);
+
+module.exports = app;
