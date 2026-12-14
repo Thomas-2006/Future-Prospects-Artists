@@ -1,119 +1,118 @@
-# Future-Prospects-Artists
-Plataforma web especializada para artistas no conocidos de alto nivel. Diseñada para la exhibición de portafolios profesionales y la monetización de talento mediante el Stack MERN.
+<h1 align="center">Future Prospects Artists</h1>
 
-> Proyecto de titulación de Tecnología Superior en Desarrollo de Software, PUCE TEC. Autor: Thomas Sebastián Nuñez Solorzano. Tutora: Diana Esmeralda Molina Calvopiña.
+<p align="center">
+  <em>Portafolios, precios visibles y encargos para artistas visuales emergentes de Ecuador.</em>
+</p>
 
-## Estado del proyecto
+<p align="center">
+  <a href="https://github.com/Thomas-2006/Future-Prospects-Artists/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Thomas-2006/Future-Prospects-Artists/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Estado" src="https://img.shields.io/badge/Sprint%201-completado-2d43c6">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white">
+  <img alt="Express" src="https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white">
+  <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white">
+</p>
 
-El desarrollo sigue Scrum con 4 sprints gestionados en Jira (proyecto **FPA**).
+<p align="center">
+  <img src="docs/screenshots/inicio.png" alt="Página de inicio de Future Prospects Artists" width="860">
+</p>
+
+## ¿Qué es?
+
+Muchos artistas con una técnica excepcional siguen en el anonimato: los algoritmos de las redes sociales premian la cantidad de publicaciones, las galerías cobran comisiones de hasta el 40 % y las ventas informales generan desconfianza.
+
+**Future Prospects Artists** es un marketplace web donde el artista tiene su propio portafolio, publica obras con **precio visible** y recibe **encargos personalizados**, con pagos seguros y sin que un algoritmo decida quién se ve.
+
+## Funcionalidades
+
+| | Funcionalidad | Estado |
+|---|---|---|
+| 👤 | Registro de artistas y compradores, con contraseña cifrada | ✅ Disponible |
+| 🔐 | Inicio de sesión seguro (JWT en cookie HTTP-only) y rutas protegidas | ✅ Disponible |
+| 📜 | Consentimiento LOPDP: aceptación registrada, descarga y eliminación de datos | ✅ Disponible |
+| 🎨 | Perfil de artista con foto, portada, técnicas y redes, y vista pública | ✅ Disponible |
+| 🖼️ | Publicación de obras con imágenes en alta resolución y precio | 🔜 Sprint 2 |
+| 🔎 | Catálogo público con búsqueda y filtros por técnica, precio y ciudad | 🔜 Sprint 2 |
+| ✉️ | Encargos personalizados con seguimiento de hitos | 🔜 Sprint 3 |
+| 💳 | Pagos con custodia (escrow), comisión transparente y reseñas verificadas | 🔜 Sprint 3 |
+| 🛡️ | Panel de administración y moderación de contenido | 🔜 Sprint 4 |
+
+## Así se ve
+
+<table>
+  <tr>
+    <td width="60%"><img src="docs/screenshots/perfil-publico.png" alt="Perfil público de un artista"></td>
+    <td width="40%"><img src="docs/screenshots/movil.png" alt="Versión móvil"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Perfil público del artista, con su cartela de datos</sub></td>
+    <td align="center"><sub>Diseño responsivo (Mobile-First)</sub></td>
+  </tr>
+</table>
+
+<sub>Capturas con datos de ejemplo.</sub>
+
+## Tecnologías
+
+| Capa | Herramientas |
+|---|---|
+| Interfaz | React 18, Vite, React Router |
+| API | Node.js, Express 5, Zod (validación) |
+| Base de datos | MongoDB Atlas con Mongoose (6 colecciones) |
+| Imágenes | Almacenamiento en disco en desarrollo; Cloudinary previsto para el Sprint 2 |
+| Calidad | Jest, Supertest, Vitest, Testing Library, GitHub Actions |
+| Gestión | Jira (Scrum) y GitHub (GitFlow) |
+
+## Cómo ejecutarlo
+
+Requisitos: Node.js 20+, Git y una base de datos MongoDB (Atlas o local).
+
+```bash
+git clone https://github.com/Thomas-2006/Future-Prospects-Artists.git
+cd Future-Prospects-Artists
+npm install
+cp backend/.env.example backend/.env    # completa MONGODB_URI y JWT_SECRET
+npm run dev                             # web en :5173, API en :4000
+```
+
+Guía paso a paso para macOS: [docs/guia-instalacion-macos.md](docs/guia-instalacion-macos.md) · Endpoints: [docs/api.md](docs/api.md)
+
+## Seguridad y privacidad
+
+- Contraseñas con **bcrypt**; nunca se devuelven ni se guardan en texto plano.
+- Sesión con **JWT en cookie `HttpOnly` y `SameSite=Strict`**: el token no es accesible desde JavaScript.
+- Toda entrada se valida en el servidor; se bloquean intentos de inyección NoSQL y se limitan los intentos de acceso.
+- Las imágenes se verifican por su contenido real, no por su extensión.
+- Diseñado según la **LOPDP** (Ecuador): consentimiento informado y derechos de acceso y supresión de datos.
+
+## Calidad
+
+**93 pruebas automáticas** (69 del backend y 24 del frontend) que se ejecutan en cada cambio con GitHub Actions: `npm test`.
+
+## Hoja de ruta
+
+El proyecto avanza con Scrum en 4 sprints, entre el 26 de noviembre de 2026 y el 5 de febrero de 2027.
 
 | Sprint | Fechas | Enfoque | Estado |
 |---|---|---|---|
-| Sprint 1 | 26 nov – 12 dic 2026 | Base MERN, seguridad, perfiles y Capítulo I | Código entregado (FPA-7 a FPA-11) |
-| Sprint 2 | 13 dic – 29 dic 2026 | Portafolios visuales, catálogo y filtros | Pendiente |
-| Sprint 3 | 30 dic 2026 – 15 ene 2027 | Comisiones, pagos escrow y Capítulo II | Pendiente |
-| Sprint 4 | 16 ene – 5 feb 2027 | Administración, UAT, despliegue y Capítulo III | Pendiente |
+| 1 | 26 nov – 12 dic 2026 | Base MERN, seguridad, perfiles y Capítulo I | ✅ Completado |
+| 2 | 13 dic – 29 dic 2026 | Portafolios visuales, catálogo y filtros | 🔄 En curso |
+| 3 | 30 dic 2026 – 15 ene 2027 | Comisiones, pagos escrow y Capítulo II | ⏳ Pendiente |
+| 4 | 16 ene – 5 feb 2027 | Administración, pruebas con usuarios, despliegue y Capítulo III | ⏳ Pendiente |
 
-### Sprint 1: historias implementadas
+**Flujo de trabajo:** `main` (versiones estables, etiquetadas como `v0.1.0`), `develop` (integración) y una rama `feat/FPA-N-…` por historia de usuario de Jira.
 
-| Jira | Historia | Qué incluye |
-|---|---|---|
-| FPA-7 | Entorno MERN y repositorio Git | Monorepo `backend/` + `frontend/`, conexión a MongoDB, modelos Mongoose, CI, GitFlow |
-| FPA-8 | Registro con roles | Registro de artista o comprador, contraseña cifrada con bcrypt, correo único |
-| FPA-9 | Inicio de sesión seguro | JWT firmado en cookie `HttpOnly` + `SameSite=Strict`, rutas protegidas |
-| FPA-10 | Consentimiento LOPDP | Casilla obligatoria, fecha y hora de aceptación, descarga y eliminación de datos |
-| FPA-11 | Perfil artístico | Edición del perfil, foto y banner, validación de enlaces, vista pública |
+## Documentación
 
-## Estructura
+- [Resumen del proyecto](Resumen%20del%20Proyecto.md)
+- [Guía de instalación en macOS](docs/guia-instalacion-macos.md)
+- [Referencia de la API](docs/api.md)
 
-```
-├── backend/                 API REST (Node.js + Express + Mongoose)
-│   ├── src/
-│   │   ├── config/          variables de entorno y conexión a MongoDB
-│   │   ├── controllers/     lógica de cada endpoint
-│   │   ├── middleware/      autenticación, roles, subida de archivos, errores
-│   │   ├── models/          6 colecciones: users, artistProfiles, artworks, commissions, transactions, reviews
-│   │   ├── routes/          rutas de la API
-│   │   ├── services/        token JWT, almacenamiento de imágenes, comisiones
-│   │   └── validators/      validación de datos con Zod
-│   ├── scripts/             create-admin.js
-│   └── test/                pruebas con Jest y Supertest
-├── frontend/                interfaz (React + Vite)
-│   └── src/ api/ components/ context/ pages/ styles/ utils/ __tests__/
-├── docs/                    guías del proyecto
-└── .github/workflows/       integración continua (CI)
-```
+## Autoría
 
-## Requisitos
+Proyecto de titulación de **Tecnología Superior en Desarrollo de Software**, PUCE TEC (Quito, Ecuador).
 
-- Node.js 20 o superior y npm
-- Git
-- Una base de datos MongoDB: MongoDB Atlas (recomendado) o MongoDB local
+- **Autor:** Thomas Sebastián Nuñez Solorzano
+- **Tutora:** Diana Esmeralda Molina Calvopiña
 
-Guía paso a paso para macOS: [docs/guia-instalacion-macos.md](docs/guia-instalacion-macos.md)
-
-## Inicio rápido
-
-```bash
-npm install                              # instala backend y frontend (workspaces)
-cp backend/.env.example backend/.env     # luego edita MONGODB_URI y JWT_SECRET
-npm run dev                              # API en :4000 y web en :5173
-```
-
-Abre http://localhost:5173
-
-| Comando | Descripción |
-|---|---|
-| `npm run dev` | Levanta API y web juntas |
-| `npm run dev:api` / `npm run dev:web` | Levanta solo una de las dos |
-| `npm test` | Ejecuta las pruebas del backend y del frontend |
-| `npm run build` | Compila el frontend para producción |
-| `npm run create-admin -w backend -- "Nombre" correo@ejemplo.com "Clave1234"` | Crea un administrador |
-
-## API (Sprint 1)
-
-| Método y ruta | Acceso | Descripción |
-|---|---|---|
-| `GET /api/health` | Público | Estado de la API y de la base de datos |
-| `POST /api/auth/register` | Público | Crea una cuenta (`artist` o `buyer`) |
-| `POST /api/auth/login` | Público | Inicia sesión (cookie HTTP-only) |
-| `POST /api/auth/logout` | Público | Cierra la sesión |
-| `GET /api/auth/me` | Sesión | Usuario de la sesión actual |
-| `GET /api/users/me/export` | Sesión | Descarga los datos personales (JSON) |
-| `DELETE /api/users/me` | Sesión | Elimina la cuenta (requiere contraseña) |
-| `GET/PUT /api/artists/me` | Artista | Ver y editar el perfil propio |
-| `POST /api/artists/me/avatar` y `/banner` | Artista | Sube la foto de perfil o el banner |
-| `GET /api/artists/:id` | Público | Perfil público de un artista |
-
-## Seguridad
-
-- Contraseñas con bcrypt (12 rondas); nunca se devuelven ni se guardan en texto plano.
-- Sesión con JWT (HS256) en cookie `HttpOnly`, `SameSite=Strict` y `Secure` en producción. El token no es accesible desde JavaScript.
-- Validación de toda entrada con Zod en el servidor; se rechazan objetos donde se esperan textos (inyección NoSQL).
-- Mensajes de login genéricos y tiempo de respuesta uniforme (no revela si un correo existe).
-- Límite de intentos en registro e inicio de sesión, cabeceras de seguridad (Helmet) y CORS restringido al origen del frontend.
-- Imágenes: se verifica el tipo real por los primeros bytes del archivo, no por su extensión; máximo 5 MB.
-- El rol `admin` no se puede elegir al registrarse.
-- Consentimiento informado (LOPDP): se guarda la fecha y hora de aceptación; el titular puede descargar o eliminar sus datos.
-
-## Pruebas
-
-```bash
-npm test -w backend    # 69 pruebas (Jest + Supertest; usa un MongoDB temporal en memoria)
-npm test -w frontend   # 24 pruebas (Vitest + Testing Library)
-```
-
-Para probar contra otra base de datos, define `MONGODB_TEST_URI`.
-
-## Flujo de trabajo (GitFlow)
-
-- `main`: versiones estables (cada sprint se publica con una etiqueta, por ejemplo `v0.1.0`).
-- `develop`: integración del trabajo en curso.
-- `feat/FPA-N-descripcion`: una rama por historia de usuario de Jira; se integra a `develop` mediante Pull Request.
-- Mensajes de commit con la clave de Jira, por ejemplo: `feat(auth): registro con roles (FPA-8)`.
-
-Para proteger `main` en GitHub: Settings → Branches → Add branch ruleset → exigir Pull Request y que pase el CI.
-
-## Herramientas y asistencia
-
-Jira (gestión del backlog), GitHub (control de versiones), MongoDB Atlas, Cloudinary (previsto para el Sprint 2). Parte del código fue desarrollada con la asistencia de Claude (Anthropic) y revisada por el autor.
+Parte del código fue desarrollada con la asistencia de Claude (Anthropic) y revisada por el autor.
