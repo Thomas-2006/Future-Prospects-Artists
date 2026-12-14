@@ -23,8 +23,8 @@ Este proyecto utiliza el **Stack MERN** para garantizar escalabilidad y rendimie
 - **Portafolios Personalizados:** Espacio profesional para cada creador.
 
 ## Metodología de Desarrollo
-Se implementa la metodología ágil **Scrum**, con Sprints semanales para asegurar la entrega incremental de valor y trazabilidad total entre los objetivos planteados y el código desarrollado.
+Se implementa la metodología ágil **Scrum**, con 4 Sprints de entre dos y media y tres semanas (del 26 de noviembre de 2026 al 5 de febrero de 2027) para asegurar la entrega incremental de valor y trazabilidad total entre los objetivos planteados y el código desarrollado. El backlog se gestiona en Jira (6 épicas y 28 historias de usuario).
 
 ---
 **Autor:** Thomas Sebastián Nuñez Solórzano  
-**Periodo:** Enero - Febrero 2026 | PUCE TEC
+**Periodo:** Noviembre 2026 - Febrero 2027 | PUCE TEC
